@@ -102,13 +102,30 @@ def continuar(resposta: Resposta, session_id: str, user_id: str, confirmar: bool
     ferramentas = []
     for t in resposta.pendentes:
         t = dict(t, confirmed=confirmar)
-        if observacao:
-            t["confirmation_note"] = observacao
+        if not confirmar:
+            # O Agno entrega esta nota ao modelo como resultado da ferramenta. Ela precisa dizer que nada
+            # foi criado; só com o texto do usuário, o modelo pode responder "criada com sucesso".
+            t["confirmation_note"] = (
+                "NÃO EXECUTADO: a solicitação NÃO foi criada, o usuário não confirmou. Pergunte o que ele quer corrigir."
+            )
         ferramentas.append(t)
-    return _post(
+    nova = _post(
         f"/agents/{AGENT_ID}/runs/{resposta.run_id}/continue",
         {"tools": json.dumps(ferramentas), "session_id": session_id, "user_id": user_id},
     )
+    if observacao and not confirmar:
+        # A correção vai como mensagem do usuário: o modelo a segue melhor do que como resultado de ferramenta.
+        nova = executar(
+            f"{observacao}\n\n[Aviso do sistema: a solicitação ainda não foi criada. Se a mensagem acima for uma "
+            "correção, chame criar_solicitacao agora com todos os dados anteriores (inclusive os arquivos) e a "
+            "correção aplicada, sem pedir confirmação por texto. Se for uma desistência, não chame.]",
+            session_id,
+            user_id,
+        )
+    if not confirmar and not nova.aguardando_confirmacao:
+        # Aviso fixo, que não depende do modelo: sem confirmação, nada é criado.
+        nova.texto = f"ℹ️ A solicitação ainda não foi criada.\n\n{nova.texto}"
+    return nova
 
 
 # TEXTO PARA O USUÁRIO =======================================================

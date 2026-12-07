@@ -120,7 +120,9 @@ INSTRUCOES = [
     "Se o usuário citar processos, use os nomes de listar_tipos_processo no campo processos.",
     "Quando tiver os dados, chame criar_solicitacao passando em 'arquivos' os nomes dos desenhos recebidos. "
     "O sistema pede a confirmação do usuário automaticamente; não peça confirmação por texto antes.",
-    "Se o usuário recusar a criação, pergunte o que deve ser corrigido.",
+    "Se o usuário recusar a criação sem dizer o motivo, pergunte o que deve ser corrigido. Se ele já disser a "
+    "correção, chame criar_solicitacao de novo com os dados corrigidos.",
+    "Só diga que a solicitação foi criada se criar_solicitacao tiver devolvido o id dela, e informe esse id.",
     # Consultas
     "Para andamento, use listar_solicitacoes (com 'busca' para achar pelo número do desenho) e "
     "detalhar_solicitacao. Informe status, etapa atual e operador, etapas concluídas, prazo e se está "
