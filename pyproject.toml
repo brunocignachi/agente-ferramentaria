@@ -1,0 +1,23 @@
+[project]
+name = "ferramentaria-agente"
+version = "1.0.0"
+description = "Agente de IA da ferramentaria: Agentic RAG via MCP com Agno, FastMCP e ChromaDB"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agno>=3.3.0",
+    "fastmcp>=4.2.0",
+    "chromadb>=1.5.9",
+    "openai>=3.59.0",
+    "streamlit>=1.68.0",
+    "pypdf>=7.1.1",
+    "python-dotenv>=1.0.0",
+    "requests>=2.32.0",
+    "sqlalchemy>=2.1.9",
+    "greenlet>=3.5.6",
+    "fastapi>=0.165.0",
+    "uvicorn>=0.30.0",
+    "google-genai>=1.0.0",
+    "groq>=1.7.0",
+    "reportlab>=4.0.0",
+]

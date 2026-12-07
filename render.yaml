@@ -1,0 +1,29 @@
+# Blueprint do Render: um serviço web com MCP + AgentOS + chat.
+# Os valores com "sync: false" são pedidos no painel e nunca ficam no repositório.
+services:
+  - type: web
+    name: agente-ferramentaria
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python iniciar.py
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PROVEDOR
+        value: gemini
+      - key: MODELO
+        value: gemini-3.5-flash-lite
+      - key: DEBUG
+        value: "false"
+      - key: MALLOC_ARENA_MAX # reduz o uso de memória no Linux
+        value: "2"
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: MVP_API_URL
+        sync: false
+      - key: MVP_EMAIL
+        sync: false
+      - key: MVP_SENHA
+        sync: false
+      - key: CHAT_SENHA
+        sync: false
