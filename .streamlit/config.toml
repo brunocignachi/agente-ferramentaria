@@ -1,0 +1,21 @@
+# Mesmas cores do site do MVP
+[theme]
+base = "light"
+primaryColor = "#16a34a"
+backgroundColor = "#f4f6f5"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2933"
+borderColor = "#e5e7eb"
+baseRadius = "14px"
+buttonRadius = "full"
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+
+[theme.sidebar]
+primaryColor = "#16a34a"
+backgroundColor = "#0f3d2e"
+secondaryBackgroundColor = "#1b4d3c"
+textColor = "#ffffff"
+borderColor = "#3f6457"
+
+[client]
+toolbarMode = "minimal"

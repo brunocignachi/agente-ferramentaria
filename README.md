@@ -49,7 +49,7 @@ Relação com a aula (slide "Quando usar RAG, MCP ou ambos?"):
 
 - **Human-in-the-loop nativo do Agno.** `criar_solicitacao` está em `requires_confirmation_tools`: o
   Agno pausa a execução antes de criar, o Streamlit e o Telegram mostram o resumo com os botões
-  ✅ Confirmar / ✏️ Corrigir e só então a execução continua. A confirmação não depende do modelo
+  Confirmar / Corrigir e só então a execução continua. A confirmação não depende do modelo
   "lembrar" de perguntar.
 - **Leitura do desenho.** Em PDF, a ferramenta MCP `ler_desenho` extrai o texto (desenhos de CAD
   costumam ter o carimbo como texto). Em foto, a imagem vai direto para o modelo (visão).
@@ -136,7 +136,7 @@ Ao trocar de embedder (Gemini ↔ OpenAI), o guia é vetorizado de novo numa col
 
 1. No chat, anexe o PDF do desenho e escreva: *preciso de 10 peças até dia 20, torno e fresa*.
 2. O agente chama `ler_desenho`, mostra o resumo e pausa. Abra "Processo" para mostrar as ferramentas.
-3. Clique em ✅ Confirmar e mostre a solicitação criada no site do MVP, com o PDF anexado.
+3. Clique em Confirmar e abrir e mostre a solicitação criada no site do MVP, com o PDF anexado.
 4. Pergunte *como está o desenho EX-4471?* (MCP: listar → detalhar).
 5. Pergunte *como eu cancelo uma solicitação?* (RAG no guia).
 6. Repita o passo 1 pelo Telegram.
@@ -166,6 +166,7 @@ agente_os.py           agente Agno + RAG (ChromaDB) + memória (SQLite) + AgentO
 cliente_agentos.py     cliente HTTP do AgentOS (usado pelas interfaces)
 app_streamlit.py       chat web
 bot_telegram.py        bot do Telegram
+.streamlit/, assets/    tema, ícone e estilo do chat web
 conhecimento/          documentos do RAG (guia do sistema)
 tests/                 modelo simulado e teste de ponta a ponta
 ```

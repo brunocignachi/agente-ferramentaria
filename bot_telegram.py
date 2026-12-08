@@ -25,7 +25,7 @@ API = f"https://api.telegram.org/bot{TOKEN}"
 PERMITIDOS = {int(i) for i in re.findall(r"-?\d+", os.getenv("TELEGRAM_USUARIOS_PERMITIDOS", ""))}
 
 pendentes: dict[int, agente.Resposta] = {}  # chat -> execução pausada esperando confirmação
-BOTOES = {"inline_keyboard": [[{"text": "✅ Confirmar", "callback_data": "sim"}, {"text": "✏️ Corrigir", "callback_data": "nao"}]]}
+BOTOES = {"inline_keyboard": [[{"text": "Confirmar", "callback_data": "sim"}, {"text": "Corrigir", "callback_data": "nao"}]]}
 
 
 def telegram(metodo: str, **params):

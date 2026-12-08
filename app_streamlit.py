@@ -7,13 +7,16 @@ Chat web do agente (Streamlit), no formato do exemplo4 da aula.
 import hmac
 import os
 import uuid
+from pathlib import Path
 
 import streamlit as st
 
 import cliente_agentos as agente
 
-st.set_page_config(page_title="Agente da Ferramentaria", page_icon="🛠️")
-st.title("🛠️ Agente da Ferramentaria")
+ASSETS = Path(__file__).parent / "assets"
+st.set_page_config(page_title="Agente da Ferramentaria", page_icon=str(ASSETS / "icone.svg"))
+st.html(f"<style>{(ASSETS / 'estilo.css').read_text(encoding='utf-8')}</style>")
+st.title("Agente da Ferramentaria")
 st.caption("Abra solicitações a partir do desenho, consulte o andamento e tire dúvidas sobre o sistema.")
 
 # 0 - Senha de acesso (só quando CHAT_SENHA está definida, como no Render) ===
@@ -21,7 +24,7 @@ CHAT_SENHA = os.getenv("CHAT_SENHA", "")
 if CHAT_SENHA and not st.session_state.get("liberado"):
     with st.form("acesso"):
         senha = st.text_input("Senha de acesso", type="password")
-        enviou = st.form_submit_button("Entrar")
+        enviou = st.form_submit_button("Entrar", type="primary")
     if enviou:
         if hmac.compare_digest(senha.encode(), CHAT_SENHA.encode()):
             st.session_state.liberado = True
@@ -37,9 +40,8 @@ if "session_id" not in st.session_state:
 USER_ID = "web"
 
 with st.sidebar:
-    st.subheader("Conversa")
-    st.code(st.session_state.session_id)
-    if st.button("Nova conversa"):
+    st.html('<div class="marca">Ferramentaria</div><div class="marca-sub">Gestão de Solicitações</div>')
+    if st.button("Nova conversa", use_container_width=True):
         for chave in ("session_id", "mensagens", "pendente"):
             st.session_state.pop(chave, None)
         st.rerun()
@@ -50,6 +52,7 @@ with st.sidebar:
         "- *Quais solicitações estão atrasadas?*\n"
         "- *Como eu cancelo uma solicitação?*"
     )
+    st.caption(f"Conversa {st.session_state.session_id}")
 
 
 def registrar(resposta: agente.Resposta):
@@ -65,10 +68,10 @@ def registrar(resposta: agente.Resposta):
 
 def chamar(funcao, *args, **kwargs):
     try:
-        with st.spinner("Pensando..."):
+        with st.spinner("Consultando..."):
             registrar(funcao(*args, **kwargs))
     except Exception as e:  # noqa: BLE001 - mostra qualquer falha na tela
-        st.session_state.mensagens.append({"role": "assistant", "content": f"⚠️ Erro: {e}"})
+        st.session_state.mensagens.append({"role": "assistant", "content": f"**Erro:** {e}"})
 
 
 # 2 - Histórico ==============================================================
@@ -82,14 +85,14 @@ for msg in st.session_state.mensagens:
 # 3 - Confirmação (human-in-the-loop) =======================================
 if st.session_state.pendente:
     col1, col2 = st.columns(2)
-    if col1.button("✅ Confirmar e abrir", use_container_width=True):
+    if col1.button("Confirmar e abrir", type="primary", use_container_width=True):
         pendente = st.session_state.pendente
-        st.session_state.mensagens.append({"role": "user", "content": "✅ Confirmado"})
+        st.session_state.mensagens.append({"role": "user", "content": "Confirmado"})
         chamar(agente.continuar, pendente, st.session_state.session_id, USER_ID, confirmar=True)
         st.rerun()
-    if col2.button("✏️ Corrigir", use_container_width=True):
+    if col2.button("Corrigir", use_container_width=True):
         pendente = st.session_state.pendente
-        st.session_state.mensagens.append({"role": "user", "content": "✏️ Quero corrigir"})
+        st.session_state.mensagens.append({"role": "user", "content": "Quero corrigir"})
         chamar(agente.continuar, pendente, st.session_state.session_id, USER_ID, confirmar=False)
         st.rerun()
     st.caption("Ou escreva abaixo o que deve mudar.")
@@ -105,12 +108,12 @@ if entrada:
     texto = entrada.text or ""
     nomes = [arquivo.name for arquivo in entrada.files]
     st.session_state.mensagens.append(
-        {"role": "user", "content": texto + ("\n\n📎 " + ", ".join(nomes) if nomes else "")}
+        {"role": "user", "content": texto + ("\n\nAnexo: " + ", ".join(nomes) if nomes else "")}
     )
     try:
         salvos = [agente.salvar_recebido(a.name, a.getvalue()) for a in entrada.files]
     except ValueError as e:
-        st.session_state.mensagens.append({"role": "assistant", "content": f"⚠️ {e}"})
+        st.session_state.mensagens.append({"role": "assistant", "content": f"**Erro:** {e}"})
         st.rerun()
 
     if st.session_state.pendente and not salvos:

@@ -124,7 +124,7 @@ def continuar(resposta: Resposta, session_id: str, user_id: str, confirmar: bool
         )
     if not confirmar and not nova.aguardando_confirmacao:
         # Aviso fixo, que não depende do modelo: sem confirmação, nada é criado.
-        nova.texto = f"ℹ️ A solicitação ainda não foi criada.\n\n{nova.texto}"
+        nova.texto = f"A solicitação ainda não foi criada.\n\n{nova.texto}"
     return nova
 
 

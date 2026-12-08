@@ -133,7 +133,7 @@ INSTRUCOES = [
     # Limites e estilo
     "Você não cancela, não exclui e não edita solicitações: oriente a usar o site para isso.",
     "Responda em português do Brasil, de forma curta e direta, própria para celular. Datas em DD/MM/AAAA. "
-    "Não use tabelas.",
+    "Não use tabelas nem emojis.",
 ]
 
 agente = Agent(

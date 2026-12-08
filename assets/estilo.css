@@ -1,0 +1,27 @@
+/* Ajustes que o tema do Streamlit (.streamlit/config.toml) não cobre. Cores do site do MVP. */
+
+/* Conversa sem avatares: usuário à direita, atendimento à esquerda */
+[data-testid="stChatMessageAvatarUser"],
+[data-testid="stChatMessageAvatarAssistant"] { display: none; }
+
+[data-testid="stChatMessage"] {
+  width: fit-content;
+  max-width: 85%;
+  padding: 12px 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  margin-left: auto;
+  border-color: #c9ead7;
+  background: #e8f7ef;
+}
+
+/* Marca na lateral, como no site */
+.marca { font-size: 1.3rem; font-weight: 700; color: #ffffff; }
+.marca-sub { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 1rem; }
+
+/* Título no tamanho do site e tela de senha em cartão branco */
+[data-testid="stHeading"] h1 { font-size: 1.8rem; }
+[data-testid="stForm"] { background: #ffffff; padding: 24px; box-shadow: 0 10px 30px rgba(15, 61, 46, 0.08); }

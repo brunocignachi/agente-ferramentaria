@@ -157,7 +157,7 @@ def _():
     asyncio.run(verificar())
 
 
-@caso("Telegram: PDF → botões de confirmação → ✅ cria a solicitação")
+@caso("Telegram: PDF → botões de confirmação → cria a solicitação")
 def _():
     import bot_telegram as bot
 
@@ -204,7 +204,7 @@ def _():
     sessao = at.session_state["session_id"]
     at.session_state["pendente"] = agente.executar("preciso de 2 peças até 2026-12-29", sessao, "web", desenhos=[salvo])
     at.run()
-    botao = next(b for b in at.button if b.label == "✅ Confirmar e abrir")
+    botao = next(b for b in at.button if b.label == "Confirmar e abrir")
     botao.click().run()
     assert "aberta" in at.chat_message[-1].markdown[-1].value
     assert [s for s in mvp("/solicitacoes") if s["numero_desenho"] == numero]
